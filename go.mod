@@ -5,6 +5,7 @@ go 1.25
 toolchain go1.25.4
 
 require (
+	github.com/go-sprout/sprout v1.0.2
 	github.com/google/safetext v0.0.0-20220914124124-e18e3fe012bf
 	github.com/spf13/cobra v1.10.1
 	go.etcd.io/bbolt v1.4.1

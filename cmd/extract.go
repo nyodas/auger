@@ -25,6 +25,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/go-sprout/sprout"
+	sproutEncoding "github.com/go-sprout/sprout/registry/encoding"
+
 	"github.com/etcd-io/auger/pkg/data"
 	"github.com/etcd-io/auger/pkg/encoding"
 	"github.com/etcd-io/auger/pkg/scheme"
@@ -292,7 +295,12 @@ func printKeySummaries(filename string, keyPrefix string, revision int64, fields
 // See https://golang.org/pkg/text/template for details on the template format.
 func printTemplateSummaries(filename string, keyPrefix string, revision int64, templatestr string, filterstr string, out io.Writer) error {
 	var err error
-	t, err := yamltemplate.New("template").Parse(templatestr)
+	sproutHandler := sprout.New()
+	err = sproutHandler.AddRegistry(sproutEncoding.NewRegistry())
+	if err != nil {
+		return err
+	}
+	t, err := yamltemplate.New("template").Funcs(sproutHandler.Build()).Parse(templatestr)
 	if err != nil {
 		return err
 	}
